@@ -1,0 +1,54 @@
+{
+  "name": "holobus",
+  "version": "0.4.0",
+  "description": "A private, self-hosted MCP network for your AI agents on Cloudflare",
+  "repository": "github:maxjb-xyz/holobus",
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_TOKEN": {
+        "description": "Your private setup token. Generate a fresh value with `openssl rand -hex 32` and save it in your password manager."
+      },
+      "STORAGE_KEY": {
+        "description": "Generate a **different** key with `openssl rand -hex 32` and back it up. This is required to decrypt your data. Never replace it on redeploy."
+      }
+    }
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "holobus": "cli/index.mjs"
+  },
+  "files": [
+    "cli",
+    "dashboard",
+    "docs",
+    "scripts",
+    "worker",
+    "wrangler.toml"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "check": "tsc --noEmit && node --check dashboard/app.js && node --check dashboard/ui.js && node --check dashboard/presets.js && node --check dashboard/icons.js && node --check cli/index.mjs && node --check cli/relay.mjs && node --check scripts/update.mjs",
+    "update:holobus": "node scripts/update.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:deploy": "node tests/deploy.mjs",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev": "node scripts/local.mjs && wrangler d1 migrations apply DB --local && wrangler dev --local"
+  },
+  "dependencies": {
+    "wrangler": "4.173.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260227.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261208.1",
+    "playwright-core": "1.58.2",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  }
+}
